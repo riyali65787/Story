@@ -1,0 +1,16 @@
+import numpy as np
+import pyvista as pv
+
+# Create structured grid data
+x = np.arange(-10, 10, 2)
+y = np.arange(-10, 10, 2)
+z = np.arange(-10, 10, 2)
+x, y, z = np.meshgrid(x, y, z)
+
+# Create the structured grid
+grid = pv.StructuredGrid(x, y, z)
+
+# Plot the structured grid
+plotter = pv.Plotter()
+plotter.add_mesh(grid, color="lightblue", show_edges=True)
+plotter.show()
