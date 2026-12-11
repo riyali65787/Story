@@ -1,0 +1,10 @@
+import pyvista as pv
+from pyvista import examples
+
+# Load an example volume data
+vol = examples.download_knee_full()
+
+# Plot the volume with a transfer function
+plotter = pv.Plotter()
+plotter.add_volume(vol, cmap="coolwarm", opacity="sigmoid", show_scalar_bar=True)
+plotter.show()
