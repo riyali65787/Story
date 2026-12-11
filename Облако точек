@@ -1,0 +1,13 @@
+import numpy as np
+import pyvista as pv
+
+# Generate random point cloud data
+points = np.random.rand(100, 3)
+
+# Create a PolyData object from the points
+point_cloud = pv.PolyData(points)
+
+# Plot the point cloud
+plotter = pv.Plotter()
+plotter.add_mesh(point_cloud, color="green", point_size=5, render_points_as_spheres=True)
+plotter.show()
